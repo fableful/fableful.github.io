@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jahongir Usmonov — AI-Powered Creator</title>
+<meta name="description" content="Websites, AI videos, images and content — delivered fast with cutting-edge AI workflow. Based in Tashkent, working worldwide.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf7;           /* off-white paper */
+    --bg-2: #f2f1ec;         /* warm gray */
+    --ink: #0f1210;          /* deep almost-black */
+    --sage: #a8c4a2;         /* mint sage */
+    --sage-dark: #5d7a5a;    /* deep forest */
+    --lime: #d4e879;         /* electric lime accent */
+    --coral: #ff5a3d;        /* bright orange for pops */
+    --gold: #d4a574;         /* warm gold */
+  }
+  * { -webkit-font-smoothing: antialiased; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+    cursor: none;
+  }
+  .serif { font-family: 'Instrument Serif', serif; letter-spacing: -0.02em; font-weight: 400; }
+  .italic-serif { font-family: 'Instrument Serif', serif; font-style: italic; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* ====== CURSOR ====== */
+  .cursor-dot {
+    position: fixed; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--ink); pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%); transition: transform .15s;
+  }
+  .cursor-ring {
+    position: fixed; width: 40px; height: 40px; border-radius: 50%;
+    border: 1.5px solid var(--ink); pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform .35s cubic-bezier(.2,.9,.2,1), width .35s, height .35s, background .35s, border-color .35s;
+  }
+  .cursor-hover .cursor-ring {
+    width: 80px; height: 80px;
+    background: var(--lime);
+    border-color: transparent;
+    mix-blend-mode: multiply;
+  }
+  .cursor-hover .cursor-dot { transform: translate(-50%,-50%) scale(0); }
+  @media (max-width: 768px) {
+    .cursor-dot, .cursor-ring { display: none; }
+    body { cursor: auto; }
+  }
+
+  /* ====== NOISE ====== */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/></svg>");
+    mix-blend-mode: multiply;
+  }
+
+  /* ====== GRADIENT MESH BG (hero) ====== */
+  .mesh-bg {
+    position: absolute; inset: 0; z-index: 0; overflow: hidden;
+    background:
+      radial-gradient(at 20% 10%, var(--sage) 0px, transparent 55%),
+      radial-gradient(at 85% 20%, var(--lime) 0px, transparent 55%),
+      radial-gradient(at 30% 90%, var(--gold) 0px, transparent 50%),
+      radial-gradient(at 90% 80%, var(--sage-dark) 0px, transparent 55%);
+    opacity: 0.35;
+    filter: blur(60px);
+    animation: meshMove 20s ease-in-out infinite alternate;
+  }
+  @keyframes meshMove {
+    0%   { transform: scale(1) rotate(0deg); }
+    100% { transform: scale(1.2) rotate(15deg); }
+  }
+
+  /* ====== MARQUEE ====== */
+  .marquee-wrap { overflow: hidden; }
+  .marquee { display: flex; gap: 3rem; animation: scroll 30s linear infinite; width: max-content; align-items: center; }
+  .marquee-r { animation: scrollR 40s linear infinite; }
+  @keyframes scroll  { from { transform: translateX(0); }   to { transform: translateX(-50%); } }
+  @keyframes scrollR { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+  /* ====== REVEAL ====== */
+  .reveal { opacity: 0; transform: translateY(60px); transition: opacity 1s, transform 1s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  .split-word { display: inline-block; overflow: hidden; vertical-align: bottom; }
+  .split-word span { display: inline-block; transform: translateY(110%); transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+  .split-word.in span { transform: translateY(0); }
+
+  /* ====== MAGNETIC ====== */
+  .magnetic { transition: transform .2s cubic-bezier(.2,.8,.2,1); display: inline-block; }
+
+  /* ====== BUTTONS ====== */
+  .btn-ink {
+    background: var(--ink); color: var(--bg);
+    padding: 1rem 2rem; border-radius: 100px;
+    display: inline-flex; align-items: center; gap: .6rem;
+    font-weight: 500; position: relative; overflow: hidden;
+  }
+  .btn-ink::before {
+    content: ""; position: absolute; inset: 0;
+    background: var(--sage-dark);
+    transform: translateY(101%); transition: transform .5s cubic-bezier(.4,0,.2,1);
+    z-index: 0;
+  }
+  .btn-ink:hover::before { transform: translateY(0); }
+  .btn-ink span { position: relative; z-index: 1; }
+
+  .btn-lime {
+    background: var(--lime); color: var(--ink);
+    padding: 1rem 2rem; border-radius: 100px;
+    display: inline-flex; align-items: center; gap: .6rem;
+    font-weight: 500; position: relative; overflow: hidden;
+  }
+  .btn-lime::before {
+    content: ""; position: absolute; inset: 0;
+    background: var(--ink);
+    transform: translateY(101%); transition: transform .5s cubic-bezier(.4,0,.2,1);
+    z-index: 0;
+  }
+  .btn-lime:hover { color: var(--lime); }
+  .btn-lime:hover::before { transform: translateY(0); }
+  .btn-lime span { position: relative; z-index: 1; }
+
+  .btn-outline {
+    background: transparent; color: var(--ink);
+    padding: 1rem 2rem; border-radius: 100px;
+    border: 1.5px solid var(--ink);
+    display: inline-flex; align-items: center; gap: .6rem;
+    font-weight: 500; position: relative; overflow: hidden;
+  }
+  .btn-outline::before {
+    content: ""; position: absolute; inset: 0;
+    background: var(--ink); transform: translateY(101%);
+    transition: transform .5s cubic-bezier(.4,0,.2,1); z-index: 0;
+  }
+  .btn-outline:hover { color: var(--bg); }
+  .btn-outline:hover::before { transform: translateY(0); }
+  .btn-outline span { position: relative; z-index: 1; }
+
+  /* ====== CARDS ====== */
+  .paper-card {
+    background: rgba(255,255,255,0.65);
+    border: 1px solid rgba(15,18,16,0.08);
+    backdrop-filter: blur(10px);
+    transition: transform .5s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .5s, background .3s;
+  }
+  .paper-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--sage-dark);
+    box-shadow: 0 30px 60px -20px rgba(93,122,90,0.25);
+    background: rgba(255,255,255,0.9);
+  }
+
+  /* ====== NAV ====== */
+  .nav-blur {
+    background: rgba(250,250,247,0.75);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(15,18,16,0.06);
+  }
+
+  /* ====== SCROLLBAR ====== */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--sage-dark); border-radius: 4px; }
+
+  /* ====== STATUS DOT ====== */
+  .status-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--sage-dark); box-shadow: 0 0 12px var(--sage);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  /* ====== HIGHLIGHT ====== */
+  .highlight {
+    background: linear-gradient(120deg, transparent 0%, transparent 30%, var(--lime) 30%, var(--lime) 70%, transparent 70%);
+    background-size: 200% 100%;
+    background-position: 100% 0;
+    transition: background-position 1.2s ease;
+    padding: 0 .12em;
+  }
+  .in .highlight { background-position: 0 0; }
+
+  /* ====== FLOAT ====== */
+  .float-slow { animation: floatY 6s ease-in-out infinite; }
+  .float-med  { animation: floatY 4s ease-in-out infinite reverse; }
+  @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+  /* ====== SPIN ====== */
+  .spin-slow { animation: spin 20s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ====== SERVICE ROW ====== */
+  .service-row {
+    display: grid;
+    grid-template-columns: 60px 1fr auto auto;
+    align-items: center; gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(15,18,16,0.12);
+    position: relative; overflow: hidden;
+    transition: padding-left .5s;
+  }
+  .service-row::before {
+    content: ""; position: absolute; inset: 0;
+    background: var(--ink);
+    transform: translateY(101%); transition: transform .6s cubic-bezier(.4,0,.2,1);
+    z-index: 0;
+  }
+  .service-row:hover::before { transform: translateY(0); }
+  .service-row:hover { padding-left: 2rem; color: var(--bg); }
+  .service-row > * { position: relative; z-index: 1; }
+  @media (max-width: 768px) {
+    .service-row { grid-template-columns: 40px 1fr; gap: 1rem; }
+    .service-row .price-cell, .service-row .arrow-cell { display: none; }
+  }
+
+  /* ====== TEXT HOVER — letters dance ====== */
+  .letter-hover { display: inline-block; }
+  .letter-hover span { display: inline-block; transition: transform .3s cubic-bezier(.2,.9,.2,1), color .3s; }
+  .letter-hover:hover span { color: var(--sage-dark); }
+  .letter-hover:hover span:nth-child(odd)  { transform: translateY(-8px); }
+  .letter-hover:hover span:nth-child(even) { transform: translateY(8px); }
+
+  /* ====== SCROLL LINE ====== */
+  @keyframes scrollLine {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(400%); }
+  }
+
+  /* ====== TILT ====== */
+  .tilt-card { transition: transform .4s cubic-bezier(.2,.8,.2,1); transform-style: preserve-3d; }
+
+  /* ====== BENTO GRID for About ====== */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: 140px;
+    gap: 1rem;
+  }
+  .bento > div { border-radius: 24px; padding: 1.5rem; position: relative; overflow: hidden; }
+  .b1 { grid-column: span 3; grid-row: span 2; }
+  .b2 { grid-column: span 3; }
+  .b3 { grid-column: span 2; grid-row: span 2; }
+  .b4 { grid-column: span 3; }
+  .b5 { grid-column: span 3; }
+  .b6 { grid-column: span 4; }
+  @media (max-width: 768px) {
+    .bento { grid-template-columns: repeat(2,1fr); grid-auto-rows: 130px; }
+    .b1,.b2,.b3,.b4,.b5,.b6 { grid-column: span 2; grid-row: span 1; }
+    .b1 { grid-row: span 2; }
+  }
+
+  /* ====== ORBIT ANIMATION ====== */
+  .orbit { position: absolute; border-radius: 50%; border: 1px dashed rgba(15,18,16,0.15); animation: spin 30s linear infinite; }
+  .orbit::before {
+    content: ""; position: absolute; top: -6px; left: 50%; width: 12px; height: 12px;
+    border-radius: 50%; background: var(--sage-dark); transform: translateX(-50%);
+    box-shadow: 0 0 20px var(--sage);
+  }
+</style>
+</head>
+<body class="relative">
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ========= NAV ========= -->
+<nav class="fixed top-0 left-0 right-0 z-50 nav-blur">
+  <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+    <a href="#" class="flex items-center gap-3 group">
+      <div class="relative w-10 h-10 rounded-full flex items-center justify-center serif text-xl transition" style="background:var(--ink); color:var(--lime);">
+        J
+      </div>
+      <span class="font-medium hidden sm:block">Jahongir Usmonov</span>
+    </a>
+    <div class="hidden md:flex gap-10 text-sm">
+      <a href="#work" class="relative group py-2">Work <span class="absolute -bottom-0.5 left-0 w-0 h-px group-hover:w-full transition-all" style="background:var(--ink);"></span></a>
+      <a href="#services" class="relative group py-2">Services <span class="absolute -bottom-0.5 left-0 w-0 h-px group-hover:w-full transition-all" style="background:var(--ink);"></span></a>
+      <a href="#about" class="relative group py-2">About <span class="absolute -bottom-0.5 left-0 w-0 h-px group-hover:w-full transition-all" style="background:var(--ink);"></span></a>
+      <a href="#contact" class="relative group py-2">Contact <span class="absolute -bottom-0.5 left-0 w-0 h-px group-hover:w-full transition-all" style="background:var(--ink);"></span></a>
+    </div>
+    <div class="flex items-center gap-4">
+      <div class="hidden md:flex items-center gap-2 text-xs mono opacity-70">
+        <span class="status-dot"></span>
+        <span id="clock">--:--</span>
+        <span>UZ</span>
+      </div>
+      <a href="#contact" class="magnetic btn-lime text-sm py-2.5 px-5"><span>Let's talk →</span></a>
+    </div>
+  </div>
+</nav>
+
+<!-- ========= HERO ========= -->
+<section class="relative min-h-screen flex items-center pt-32 pb-20 px-6 overflow-hidden">
+  <div class="mesh-bg"></div>
+
+  <!-- Spinning orbit decoration -->
+  <div class="orbit hidden lg:block" style="width:600px; height:600px; top:15%; right:-200px;"></div>
+  <div class="orbit hidden lg:block" style="width:400px; height:400px; top:35%; right:-100px; animation-duration: 25s; animation-direction: reverse;"></div>
+
+  <div class="max-w-7xl mx-auto w-full relative z-10">
+
+    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full paper-card text-xs mb-10 reveal mono">
+      <span class="status-dot"></span>
+      <span>Available for new projects · JUL 2026</span>
+    </div>
+
+    <h1 class="serif text-[14vw] md:text-[9.5vw] lg:text-[8vw] leading-[0.88] mb-8">
+      <span class="split-word"><span>Creator&nbsp;</span></span>
+      <span class="split-word italic-serif" style="color:var(--sage-dark);"><span>who&nbsp;codes</span></span><br>
+      <span class="split-word"><span>with&nbsp;</span></span>
+      <span class="split-word italic-serif"><span>artificial</span></span><br>
+      <span class="split-word"><span>intelligence.</span></span>
+      <span class="inline-flex items-center align-middle ml-4 float-slow">
+        <span class="w-16 h-16 md:w-24 md:h-24 rounded-full inline-block" style="background:var(--lime);"></span>
+      </span>
+    </h1>
+
+    <div class="grid md:grid-cols-2 gap-10 items-end mt-16">
+      <p class="text-xl md:text-2xl leading-relaxed reveal max-w-xl" style="color:rgba(15,18,16,0.7);">
+        I'm <span class="italic-serif" style="color:var(--ink);">Jahongir</span> — young creator from
+        <span class="italic-serif" style="color:var(--sage-dark);">Tashkent 🇺🇿</span>
+        building modern <span class="highlight">websites, AI videos & images</span>
+        for founders and brands <span class="italic-serif">worldwide</span>.
+      </p>
+
+      <div class="flex flex-wrap gap-4 reveal">
+        <a href="#work" class="magnetic btn-ink"><span>See my work</span> <span>↓</span></a>
+        <a href="#contact" class="magnetic btn-outline"><span>Get in touch</span></a>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-24 pt-10 border-t reveal" style="border-color:rgba(15,18,16,0.12);">
+      <div>
+        <div class="serif text-6xl ticker-num" data-target="24">0</div>
+        <div class="text-sm mono mt-2 opacity-60">HR avg. delivery</div>
+      </div>
+      <div>
+        <div class="serif text-6xl ticker-num" data-target="100" data-suffix="%">0</div>
+        <div class="text-sm mono mt-2 opacity-60">AI-powered</div>
+      </div>
+      <div>
+        <div class="serif text-6xl ticker-num" data-target="3">0</div>
+        <div class="text-sm mono mt-2 opacity-60">EN · RU · UZ</div>
+      </div>
+      <div>
+        <div class="serif text-6xl" style="color:var(--sage-dark);">∞</div>
+        <div class="text-sm mono mt-2 opacity-60">Ideas ready</div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-3 text-xs mono uppercase tracking-widest opacity-60">
+      <span>Scroll</span>
+      <div class="w-px h-16 relative overflow-hidden" style="background:rgba(15,18,16,0.2);">
+        <div class="absolute top-0 left-0 w-full h-4" style="background:var(--ink); animation: scrollLine 2s ease-in-out infinite;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= MARQUEE ========= -->
+<section class="py-12 border-y overflow-hidden relative" style="border-color:rgba(15,18,16,0.12); background:var(--bg-2);">
+  <div class="marquee-wrap">
+    <div class="marquee">
+      <span class="serif text-6xl md:text-8xl italic-serif whitespace-nowrap">Claude Code</span>
+      <span class="text-6xl md:text-8xl" style="color:var(--lime);">✦</span>
+      <span class="serif text-6xl md:text-8xl whitespace-nowrap" style="color:var(--sage-dark);">ChatGPT</span>
+      <span class="text-6xl md:text-8xl" style="color:var(--coral);">●</span>
+      <span class="serif text-6xl md:text-8xl italic-serif whitespace-nowrap">Midjourney</span>
+      <span class="text-6xl md:text-8xl" style="color:var(--lime);">✦</span>
+      <span class="serif text-6xl md:text-8xl whitespace-nowrap">Runway</span>
+      <span class="text-6xl md:text-8xl" style="color:var(--sage-dark);">▲</span>
+      <span class="serif text-6xl md:text-8xl italic-serif whitespace-nowrap" style="color:var(--sage-dark);">Nano Banana</span>
+      <span class="text-6xl md:text-8xl" style="color:var(--gold);">✦</span>
+      <span class="serif text-6xl md:text-8xl whitespace-nowrap">Flux</span>
+      <span class="text-6xl md:text-8xl" style="color:var(--coral);">●</span>
+      <!-- dup -->
+      <span class="serif text-6xl md:text-8xl italic-serif whitespace-nowrap">Claude Code</span>
+      <span class="text-6xl md:text-8xl" style="color:var(--lime);">✦</span>
+      <span class="serif text-6xl md:text-8xl whitespace-nowrap" style="color:var(--sage-dark);">ChatGPT</span>
+      <span class="text-6xl md:text-8xl" style="color:var(--coral);">●</span>
+      <span class="serif text-6xl md:text-8xl italic-serif whitespace-nowrap">Midjourney</span>
+      <span class="text-6xl md:text-8xl" style="color:var(--lime);">✦</span>
+      <span class="serif text-6xl md:text-8xl whitespace-nowrap">Runway</span>
+      <span class="text-6xl md:text-8xl" style="color:var(--sage-dark);">▲</span>
+      <span class="serif text-6xl md:text-8xl italic-serif whitespace-nowrap" style="color:var(--sage-dark);">Nano Banana</span>
+      <span class="text-6xl md:text-8xl" style="color:var(--gold);">✦</span>
+      <span class="serif text-6xl md:text-8xl whitespace-nowrap">Flux</span>
+      <span class="text-6xl md:text-8xl" style="color:var(--coral);">●</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========= ABOUT — BENTO ========= -->
+<section id="about" class="py-32 px-6 relative">
+  <div class="max-w-7xl mx-auto relative z-10">
+    <div class="grid lg:grid-cols-12 gap-10 mb-16">
+      <div class="lg:col-span-5 reveal">
+        <div class="text-xs mono uppercase tracking-[0.3em] mb-6" style="color:var(--sage-dark);">(01) — ABOUT</div>
+        <h2 class="serif text-5xl md:text-7xl leading-[1.02]">
+          A <span class="italic-serif" style="color:var(--sage-dark);">new-gen</span> creator.
+          Where old-school devs need <span class="highlight">weeks</span>,
+          I ship in <span class="italic-serif">days</span>.
+        </h2>
+      </div>
+      <div class="lg:col-span-6 lg:col-start-7 flex items-end reveal">
+        <p class="text-lg leading-relaxed" style="color:rgba(15,18,16,0.7);">
+          The web is being rewritten. AI isn't the future anymore — it's the
+          <span class="italic-serif">tool in my hands</span> right now. But I don't
+          just "press a button". Every pixel is <em>reviewed and refined</em>.
+        </p>
+      </div>
+    </div>
+
+    <!-- Bento -->
+    <div class="bento reveal">
+
+      <!-- big avatar card -->
+      <div class="b1 relative overflow-hidden" style="background:var(--ink);">
+        <img src="images/avatar.png" alt="Jahongir" class="absolute inset-0 w-full h-full object-cover opacity-90">
+        <div class="absolute inset-0" style="background:linear-gradient(180deg, transparent 40%, rgba(15,18,16,0.9) 100%);"></div>
+        <div class="relative z-10 h-full flex flex-col justify-end" style="color:var(--bg);">
+          <div class="text-xs mono uppercase tracking-widest mb-2 opacity-70">The creator</div>
+          <div class="serif text-4xl">Jahongir Usmonov</div>
+          <div class="text-sm mt-2 opacity-70">AI-Powered Creator · Tashkent 🇺🇿</div>
+        </div>
+      </div>
+
+      <!-- location -->
+      <div class="b2" style="background:var(--sage);">
+        <div class="text-xs mono uppercase tracking-widest opacity-70 mb-2">Based in</div>
+        <div class="serif text-4xl italic-serif" style="color:var(--ink);">Tashkent</div>
+        <div class="text-sm mt-2 opacity-80">41.31°N · 69.24°E</div>
+        <div class="absolute bottom-4 right-4 spin-slow" style="width:60px; height:60px;">
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="50" cy="50" r="40"/>
+            <path d="M50 10 v80 M10 50 h80"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- big lime with skills -->
+      <div class="b3 relative" style="background:var(--lime);">
+        <div class="text-xs mono uppercase tracking-widest opacity-70 mb-4">What I do</div>
+        <ul class="serif text-2xl md:text-3xl leading-tight space-y-2">
+          <li>Websites</li>
+          <li class="italic-serif">AI Video</li>
+          <li>Imagery</li>
+          <li class="italic-serif">Copywriting</li>
+          <li>Analysis</li>
+        </ul>
+      </div>
+
+      <!-- languages -->
+      <div class="b4 paper-card">
+        <div class="text-xs mono uppercase tracking-widest opacity-70 mb-3">Fluent in</div>
+        <div class="flex gap-3 flex-wrap">
+          <span class="serif text-3xl">English</span>
+          <span class="serif text-3xl italic-serif" style="color:var(--sage-dark);">Русский</span>
+          <span class="serif text-3xl">Oʻzbek</span>
+        </div>
+      </div>
+
+      <!-- stack -->
+      <div class="b5" style="background:var(--bg-2);">
+        <div class="text-xs mono uppercase tracking-widest opacity-70 mb-3">Toolkit</div>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs px-3 py-1.5 rounded-full mono" style="background:var(--ink); color:var(--lime);">Claude Code</span>
+          <span class="text-xs px-3 py-1.5 rounded-full mono" style="background:var(--bg); border:1px solid rgba(15,18,16,0.15);">Next.js</span>
+          <span class="text-xs px-3 py-1.5 rounded-full mono" style="background:var(--bg); border:1px solid rgba(15,18,16,0.15);">Tailwind</span>
+          <span class="text-xs px-3 py-1.5 rounded-full mono" style="background:var(--bg); border:1px solid rgba(15,18,16,0.15);">Midjourney</span>
+          <span class="text-xs px-3 py-1.5 rounded-full mono" style="background:var(--bg); border:1px solid rgba(15,18,16,0.15);">Runway</span>
+          <span class="text-xs px-3 py-1.5 rounded-full mono" style="background:var(--bg); border:1px solid rgba(15,18,16,0.15);">Nano Banana</span>
+          <span class="text-xs px-3 py-1.5 rounded-full mono" style="background:var(--bg); border:1px solid rgba(15,18,16,0.15);">Flux</span>
+          <span class="text-xs px-3 py-1.5 rounded-full mono" style="background:var(--bg); border:1px solid rgba(15,18,16,0.15);">v0.dev</span>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="b6 flex items-center justify-between" style="background:var(--ink); color:var(--bg);">
+        <div>
+          <div class="text-xs mono uppercase tracking-widest opacity-60 mb-2">Ready when you are</div>
+          <div class="serif text-3xl md:text-4xl">Let's build something <span class="italic-serif" style="color:var(--lime);">real.</span></div>
+        </div>
+        <a href="#contact" class="magnetic serif text-6xl transition-transform hover:rotate-45" style="color:var(--lime);">→</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========= SERVICES ========= -->
+<section id="services" class="py-32 px-6 relative" style="background:var(--bg-2);">
+  <div class="max-w-7xl mx-auto relative z-10">
+    <div class="grid lg:grid-cols-12 gap-10 mb-16">
+      <div class="lg:col-span-5 reveal">
+        <div class="text-xs mono uppercase tracking-[0.3em] mb-6" style="color:var(--sage-dark);">(02) — SERVICES</div>
+        <h2 class="serif text-5xl md:text-7xl leading-none">
+          What I do <span class="italic-serif" style="color:var(--sage-dark);">best.</span>
+        </h2>
+      </div>
+      <div class="lg:col-span-6 lg:col-start-7 flex items-end reveal">
+        <p class="text-lg leading-relaxed" style="color:rgba(15,18,16,0.7);">
+          Four core services — priced honestly, delivered fast.
+          Custom projects? Let's talk. All prices in USD.
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <a href="#contact" class="service-row group cursor-pointer">
+        <div class="serif text-3xl md:text-4xl opacity-40 group-hover:opacity-100 transition mono">01</div>
+        <div>
+          <div class="serif text-3xl md:text-5xl">Web <span class="italic-serif">Development</span></div>
+          <div class="text-sm mono mt-2 opacity-70">Next.js · React · Tailwind · Built with Claude Code</div>
+        </div>
+        <div class="price-cell text-right">
+          <div class="serif text-2xl">from $50</div>
+          <div class="text-xs mono opacity-70">landing → SaaS</div>
+        </div>
+        <div class="arrow-cell serif text-4xl transition-transform group-hover:rotate-45">→</div>
+      </a>
+
+      <a href="#contact" class="service-row group cursor-pointer">
+        <div class="serif text-3xl md:text-4xl opacity-40 group-hover:opacity-100 transition mono">02</div>
+        <div>
+          <div class="serif text-3xl md:text-5xl">AI <span class="italic-serif">Video</span></div>
+          <div class="text-sm mono mt-2 opacity-70">Runway · Kling · Sora-style content</div>
+        </div>
+        <div class="price-cell text-right">
+          <div class="serif text-2xl">from $30</div>
+          <div class="text-xs mono opacity-70">per video</div>
+        </div>
+        <div class="arrow-cell serif text-4xl transition-transform group-hover:rotate-45">→</div>
+      </a>
+
+      <a href="#contact" class="service-row group cursor-pointer">
+        <div class="serif text-3xl md:text-4xl opacity-40 group-hover:opacity-100 transition mono">03</div>
+        <div>
+          <div class="serif text-3xl md:text-5xl">AI <span class="italic-serif">Imagery</span></div>
+          <div class="text-sm mono mt-2 opacity-70">Midjourney · Flux · Nano Banana</div>
+        </div>
+        <div class="price-cell text-right">
+          <div class="serif text-2xl">from $10</div>
+          <div class="text-xs mono opacity-70">per pack</div>
+        </div>
+        <div class="arrow-cell serif text-4xl transition-transform group-hover:rotate-45">→</div>
+      </a>
+
+      <a href="#contact" class="service-row group cursor-pointer">
+        <div class="serif text-3xl md:text-4xl opacity-40 group-hover:opacity-100 transition mono">04</div>
+        <div>
+          <div class="serif text-3xl md:text-5xl">Text & <span class="italic-serif">Analysis</span></div>
+          <div class="text-sm mono mt-2 opacity-70">Copywriting · Research · Data insights</div>
+        </div>
+        <div class="price-cell text-right">
+          <div class="serif text-2xl">from $20</div>
+          <div class="text-xs mono opacity-70">per page/report</div>
+        </div>
+        <div class="arrow-cell serif text-4xl transition-transform group-hover:rotate-45">→</div>
+      </a>
+    </div>
+
+    <!-- Packages -->
+    <div class="grid md:grid-cols-3 gap-6 mt-20">
+
+      <div class="paper-card rounded-3xl p-8 reveal">
+        <div class="text-xs mono uppercase tracking-[0.2em] mb-3 opacity-50">Starter</div>
+        <div class="serif text-6xl mb-6">$50</div>
+        <ul class="space-y-3 text-sm mb-8" style="color:rgba(15,18,16,0.75);">
+          <li>→ 1-page landing website</li>
+          <li>→ Fully responsive</li>
+          <li>→ Deployed to Vercel</li>
+          <li>→ 2 revisions included</li>
+          <li>→ Delivered in 2 days</li>
+        </ul>
+        <a href="#contact" class="magnetic btn-outline w-full justify-center"><span>Choose Starter</span></a>
+      </div>
+
+      <div class="rounded-3xl p-8 reveal relative overflow-hidden" style="background:var(--ink); color:var(--bg);">
+        <div class="absolute top-6 right-6 text-xs mono px-3 py-1 rounded-full" style="background:var(--lime); color:var(--ink);">MOST POPULAR</div>
+        <div class="text-xs mono uppercase tracking-[0.2em] mb-3 opacity-50">Standard</div>
+        <div class="serif text-6xl mb-6" style="color:var(--lime);">$150</div>
+        <ul class="space-y-3 text-sm mb-8 opacity-85">
+          <li>→ 5-section modern landing</li>
+          <li>→ Custom animations</li>
+          <li>→ AI-generated visuals</li>
+          <li>→ Contact form + integrations</li>
+          <li>→ 5 revisions included</li>
+          <li>→ Delivered in 3 days</li>
+        </ul>
+        <a href="#contact" class="magnetic w-full inline-flex justify-center items-center gap-2 py-4 rounded-full font-medium transition" style="background:var(--lime); color:var(--ink);">
+          <span>Choose Standard →</span>
+        </a>
+      </div>
+
+      <div class="paper-card rounded-3xl p-8 reveal">
+        <div class="text-xs mono uppercase tracking-[0.2em] mb-3 opacity-50">Premium</div>
+        <div class="serif text-6xl mb-6">$350</div>
+        <ul class="space-y-3 text-sm mb-8" style="color:rgba(15,18,16,0.75);">
+          <li>→ Full 5-page website</li>
+          <li>→ CMS integration</li>
+          <li>→ SEO optimization</li>
+          <li>→ Custom AI video & images</li>
+          <li>→ Unlimited revisions</li>
+          <li>→ Delivered in 5–7 days</li>
+        </ul>
+        <a href="#contact" class="magnetic btn-outline w-full justify-center"><span>Choose Premium</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= WORK ========= -->
+<section id="work" class="py-32 px-6 relative">
+  <div class="max-w-7xl mx-auto relative z-10">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-20 reveal">
+      <div>
+        <div class="text-xs mono uppercase tracking-[0.3em] mb-6" style="color:var(--sage-dark);">(03) — FEATURED WORK</div>
+        <h2 class="serif text-5xl md:text-7xl leading-none">
+          Recent <span class="italic-serif" style="color:var(--sage-dark);">projects.</span>
+        </h2>
+      </div>
+      <p class="max-w-sm text-lg leading-relaxed" style="color:rgba(15,18,16,0.7);">
+        A selection of websites and creative work delivered
+        for clients across SaaS, hospitality, e-commerce, and creative.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+
+      <a href="#contact" class="reveal group block tilt-card" data-tilt>
+        <div class="paper-card rounded-3xl overflow-hidden">
+          <div class="relative overflow-hidden aspect-[16/11]" style="background:var(--bg-2);">
+            <img src="images/project1-saas.png" alt="SaaS" class="w-full h-full object-cover group-hover:scale-105 transition duration-1000">
+            <div class="absolute top-4 left-4 text-xs mono px-3 py-1 rounded-full" style="background:var(--lime); color:var(--ink);">01 / SAAS</div>
+          </div>
+          <div class="p-8">
+            <div class="flex justify-between items-start mb-3">
+              <h3 class="serif text-3xl letter-hover">AI Analytics <span class="italic-serif">Platform</span></h3>
+              <span class="serif text-2xl group-hover:rotate-45 transition-transform">↗</span>
+            </div>
+            <p class="text-sm mb-4" style="color:rgba(15,18,16,0.7);">
+              Modern landing for a data analytics SaaS.
+              Sage palette, interactive dashboard preview, conversion-optimized.
+            </p>
+            <div class="flex gap-2 flex-wrap">
+              <span class="text-xs mono px-3 py-1 rounded-full" style="background:var(--bg-2);">Next.js</span>
+              <span class="text-xs mono px-3 py-1 rounded-full" style="background:var(--bg-2);">SaaS</span>
+              <span class="text-xs mono px-3 py-1 rounded-full" style="background:var(--bg-2);">2026</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="#contact" class="reveal group block tilt-card md:mt-16" data-tilt>
+        <div class="paper-card rounded-3xl overflow-hidden">
+          <div class="relative overflow-hidden aspect-[16/11]" style="background:var(--bg-2);">
+            <img src="images/project2-restaurant.png" alt="Restaurant" class="w-full h-full object-cover group-hover:scale-105 transition duration-1000">
+            <div class="absolute top-4 left-4 text-xs mono px-3 py-1 rounded-full" style="background:var(--gold); color:var(--ink);">02 / DINING</div>
+          </div>
+          <div class="p-8">
+            <div class="flex justify-between items-start mb-3">
+              <h3 class="serif text-3xl letter-hover">Fine Dining <span class="italic-serif">Restaurant</span></h3>
+              <span class="serif text-2xl group-hover:rotate-45 transition-transform">↗</span>
+            </div>
+            <p class="text-sm mb-4" style="color:rgba(15,18,16,0.7);">
+              Editorial restaurant website with menu, reservations,
+              and gallery. Forest greens, natural photography, elegant.
+            </p>
+            <div class="flex gap-2 flex-wrap">
+              <span class="text-xs mono px-3 py-1 rounded-full" style="background:var(--bg-2);">Restaurant</span>
+              <span class="text-xs mono px-3 py-1 rounded-full" style="background:var(--bg-2);">Premium</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="#contact" class="reveal group block tilt-card" data-tilt>
+        <div class="paper-card rounded-3xl overflow-hidden">
+          <div class="relative overflow-hidden aspect-[16/11]" style="background:var(--bg-2);">
+            <img src="images/project3-shop.png" alt="Shop" class="w-full h-full object-cover group-hover:scale-105 transition duration-1000">
+            <div class="absolute top-4 left-4 text-xs mono px-3 py-1 rounded-full" style="background:var(--sage); color:var(--ink);">03 / FASHION</div>
+          </div>
+          <div class="p-8">
+            <div class="flex justify-between items-start mb-3">
+              <h3 class="serif text-3xl letter-hover">Fashion <span class="italic-serif">Store</span></h3>
+              <span class="serif text-2xl group-hover:rotate-45 transition-transform">↗</span>
+            </div>
+            <p class="text-sm mb-4" style="color:rgba(15,18,16,0.7);">
+              Full e-commerce shop with cart, checkout,
+              and AI-generated product visuals in refined neutral palette.
+            </p>
+            <div class="flex gap-2 flex-wrap">
+              <span class="text-xs mono px-3 py-1 rounded-full" style="background:var(--bg-2);">E-commerce</span>
+              <span class="text-xs mono px-3 py-1 rounded-full" style="background:var(--bg-2);">Fashion</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="#contact" class="reveal group block tilt-card md:mt-16" data-tilt>
+        <div class="paper-card rounded-3xl overflow-hidden">
+          <div class="relative overflow-hidden aspect-[16/11]" style="background:var(--bg-2);">
+            <img src="images/project4-agency.png" alt="Agency" class="w-full h-full object-cover group-hover:scale-105 transition duration-1000">
+            <div class="absolute top-4 left-4 text-xs mono px-3 py-1 rounded-full" style="background:var(--coral); color:var(--bg);">04 / AGENCY</div>
+          </div>
+          <div class="p-8">
+            <div class="flex justify-between items-start mb-3">
+              <h3 class="serif text-3xl letter-hover">Digital <span class="italic-serif">Studio</span></h3>
+              <span class="serif text-2xl group-hover:rotate-45 transition-transform">↗</span>
+            </div>
+            <p class="text-sm mb-4" style="color:rgba(15,18,16,0.7);">
+              Award-worthy creative agency site with bold serif typography,
+              organic shapes, and immersive scroll animations.
+            </p>
+            <div class="flex gap-2 flex-wrap">
+              <span class="text-xs mono px-3 py-1 rounded-full" style="background:var(--bg-2);">Agency</span>
+              <span class="text-xs mono px-3 py-1 rounded-full" style="background:var(--bg-2);">Creative</span>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========= TESTIMONIALS ========= -->
+<section class="py-32 relative overflow-hidden" style="background:var(--bg-2);">
+  <div class="max-w-7xl mx-auto px-6 mb-16 reveal">
+    <div class="text-xs mono uppercase tracking-[0.3em] mb-6" style="color:var(--sage-dark);">(04) — KIND WORDS</div>
+    <h2 class="serif text-5xl md:text-7xl leading-none">
+      Clients <span class="italic-serif" style="color:var(--sage-dark);">love</span> the results.
+    </h2>
+  </div>
+
+  <div class="marquee-wrap">
+    <div class="marquee">
+      <div class="paper-card rounded-3xl p-8 w-96 shrink-0">
+        <div class="serif text-4xl mb-4" style="color:var(--sage-dark);">"</div>
+        <p class="mb-6 leading-relaxed">Delivered a stunning landing in <em>48 hours</em>. The AI-generated visuals blew me away. Best money I've spent on my startup.</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full flex items-center justify-center serif text-lg" style="background:var(--lime);">M</div>
+          <div><div class="font-medium text-sm">Michael R.</div><div class="text-xs mono opacity-60">SaaS Founder · USA</div></div>
+        </div>
+      </div>
+      <div class="paper-card rounded-3xl p-8 w-96 shrink-0">
+        <div class="serif text-4xl mb-4" style="color:var(--sage-dark);">"</div>
+        <p class="mb-6 leading-relaxed">Fast, professional, creative. Understood our brand from day one and produced content that <em>outperformed</em> our previous agency.</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full flex items-center justify-center serif text-lg" style="background:var(--sage);">S</div>
+          <div><div class="font-medium text-sm">Sofia K.</div><div class="text-xs mono opacity-60">Marketing Director · Germany</div></div>
+        </div>
+      </div>
+      <div class="paper-card rounded-3xl p-8 w-96 shrink-0">
+        <div class="serif text-4xl mb-4" style="color:var(--sage-dark);">"</div>
+        <p class="mb-6 leading-relaxed">Great communication, excellent English, honest pricing. The AI videos he made got <em>200K+ views</em> in a week.</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full flex items-center justify-center serif text-lg" style="background:var(--gold);">D</div>
+          <div><div class="font-medium text-sm">David L.</div><div class="text-xs mono opacity-60">Content Creator · UK</div></div>
+        </div>
+      </div>
+      <div class="paper-card rounded-3xl p-8 w-96 shrink-0">
+        <div class="serif text-4xl mb-4" style="color:var(--sage-dark);">"</div>
+        <p class="mb-6 leading-relaxed">Jahongir just <em>gets it</em>. Modern taste, sharp execution, and a portfolio that speaks for itself. Hired him twice already.</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full flex items-center justify-center serif text-lg" style="background:var(--coral); color:var(--bg);">A</div>
+          <div><div class="font-medium text-sm">Anna P.</div><div class="text-xs mono opacity-60">Startup Founder · Netherlands</div></div>
+        </div>
+      </div>
+      <!-- dup -->
+      <div class="paper-card rounded-3xl p-8 w-96 shrink-0">
+        <div class="serif text-4xl mb-4" style="color:var(--sage-dark);">"</div>
+        <p class="mb-6 leading-relaxed">Delivered a stunning landing in <em>48 hours</em>. The AI-generated visuals blew me away. Best money I've spent on my startup.</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full flex items-center justify-center serif text-lg" style="background:var(--lime);">M</div>
+          <div><div class="font-medium text-sm">Michael R.</div><div class="text-xs mono opacity-60">SaaS Founder · USA</div></div>
+        </div>
+      </div>
+      <div class="paper-card rounded-3xl p-8 w-96 shrink-0">
+        <div class="serif text-4xl mb-4" style="color:var(--sage-dark);">"</div>
+        <p class="mb-6 leading-relaxed">Fast, professional, creative. Understood our brand from day one and produced content that <em>outperformed</em> our previous agency.</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full flex items-center justify-center serif text-lg" style="background:var(--sage);">S</div>
+          <div><div class="font-medium text-sm">Sofia K.</div><div class="text-xs mono opacity-60">Marketing Director · Germany</div></div>
+        </div>
+      </div>
+      <div class="paper-card rounded-3xl p-8 w-96 shrink-0">
+        <div class="serif text-4xl mb-4" style="color:var(--sage-dark);">"</div>
+        <p class="mb-6 leading-relaxed">Great communication, excellent English, honest pricing. The AI videos he made got <em>200K+ views</em> in a week.</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full flex items-center justify-center serif text-lg" style="background:var(--gold);">D</div>
+          <div><div class="font-medium text-sm">David L.</div><div class="text-xs mono opacity-60">Content Creator · UK</div></div>
+        </div>
+      </div>
+      <div class="paper-card rounded-3xl p-8 w-96 shrink-0">
+        <div class="serif text-4xl mb-4" style="color:var(--sage-dark);">"</div>
+        <p class="mb-6 leading-relaxed">Jahongir just <em>gets it</em>. Modern taste, sharp execution, and a portfolio that speaks for itself. Hired him twice already.</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full flex items-center justify-center serif text-lg" style="background:var(--coral); color:var(--bg);">A</div>
+          <div><div class="font-medium text-sm">Anna P.</div><div class="text-xs mono opacity-60">Startup Founder · Netherlands</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= CONTACT ========= -->
+<section id="contact" class="py-32 px-6 relative">
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="rounded-[40px] p-10 md:p-20 relative overflow-hidden" style="background:var(--ink); color:var(--bg);">
+
+      <!-- Deco -->
+      <div class="absolute -top-20 -right-20 w-96 h-96 rounded-full float-slow" style="background:var(--sage-dark); opacity:0.5; filter:blur(80px);"></div>
+      <div class="absolute -bottom-20 -left-20 w-96 h-96 rounded-full float-med" style="background:var(--lime); opacity:0.3; filter:blur(80px);"></div>
+
+      <div class="relative z-10">
+        <div class="text-xs mono uppercase tracking-[0.3em] mb-8" style="color:var(--lime);">(05) — LET'S COLLABORATE</div>
+
+        <h2 class="serif text-6xl md:text-8xl leading-[0.95] mb-12">
+          Have a project<br>
+          in <span class="italic-serif" style="color:var(--lime);">mind?</span>
+        </h2>
+
+        <p class="text-xl md:text-2xl max-w-2xl mb-14 leading-relaxed opacity-75">
+          Drop me a line on Telegram or send an email.
+          I usually reply <span class="italic-serif" style="color:var(--lime);">within hours</span>.
+          Free consultation for every new project.
+        </p>
+
+        <div class="border-t" style="border-color:rgba(250,250,247,0.15);">
+
+          <a href="https://t.me/fableful" target="_blank"
+             class="group flex items-center justify-between py-8 border-b transition-all hover:pl-6"
+             style="border-color:rgba(250,250,247,0.15);">
+            <div class="flex items-center gap-6">
+              <span class="serif text-2xl opacity-40 group-hover:opacity-100 transition mono">01</span>
+              <div>
+                <div class="serif text-3xl md:text-5xl">Telegram</div>
+                <div class="text-sm mono mt-1 opacity-60">@fableful</div>
+              </div>
+            </div>
+            <span class="serif text-4xl group-hover:rotate-45 transition-transform">→</span>
+          </a>
+
+          <a href="mailto:01.jahongir.usmonov@gmail.com"
+             class="group flex items-center justify-between py-8 border-b transition-all hover:pl-6"
+             style="border-color:rgba(250,250,247,0.15);">
+            <div class="flex items-center gap-6">
+              <span class="serif text-2xl opacity-40 group-hover:opacity-100 transition mono">02</span>
+              <div>
+                <div class="serif text-3xl md:text-5xl">Email</div>
+                <div class="text-sm mono mt-1 opacity-60 break-all">01.jahongir.usmonov@gmail.com</div>
+              </div>
+            </div>
+            <span class="serif text-4xl group-hover:rotate-45 transition-transform">→</span>
+          </a>
+
+        </div>
+
+        <div class="flex flex-wrap gap-6 mt-14 text-sm opacity-70">
+          <div class="flex items-center gap-2"><span class="text-lg">🌍</span> Working worldwide</div>
+          <div class="flex items-center gap-2"><span class="text-lg">⚡</span> Reply in hours</div>
+          <div class="flex items-center gap-2"><span class="text-lg">🎁</span> Free consultation</div>
+          <div class="flex items-center gap-2"><span class="text-lg">💬</span> EN · RU · UZ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= FOOTER ========= -->
+<footer class="py-16 px-6 relative">
+  <div class="max-w-7xl mx-auto relative z-10">
+
+    <div class="text-center mb-16 reveal">
+      <div class="serif text-[15vw] md:text-[10vw] leading-none italic-serif" style="color:var(--ink); opacity:0.12;">
+        Let's build.
+      </div>
+    </div>
+
+    <div class="border-t pt-10 flex flex-col md:flex-row justify-between items-center gap-6 text-sm" style="border-color:rgba(15,18,16,0.12);">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full flex items-center justify-center serif" style="background:var(--ink); color:var(--lime);">J</div>
+        <span class="mono">© 2026 Jahongir Usmonov</span>
+      </div>
+      <div class="opacity-60 text-center mono text-xs">
+        Built with <span class="italic-serif serif" style="font-style:italic;">Claude Code</span> + love from Tashkent 🇺🇿
+      </div>
+      <div class="flex gap-4">
+        <a href="https://t.me/fableful" target="_blank" class="paper-card w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition" aria-label="Telegram">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        </a>
+        <a href="mailto:01.jahongir.usmonov@gmail.com" class="paper-card w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition" aria-label="Email">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ============ CURSOR ============
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  window.addEventListener('mousemove',(e)=>{ mx=e.clientX; my=e.clientY; dot.style.left=mx+'px'; dot.style.top=my+'px'; });
+  function follow(){ rx+=(mx-rx)*0.15; ry+=(my-ry)*0.15; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(follow); }
+  follow();
+  document.querySelectorAll('a, button, .paper-card, .service-row, .tilt-card').forEach(el=>{
+    el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-hover'));
+  });
+
+  // ============ MAGNETIC ============
+  document.querySelectorAll('.magnetic').forEach(el=>{
+    el.addEventListener('mousemove',(e)=>{
+      const rect=el.getBoundingClientRect();
+      const x=e.clientX-rect.left-rect.width/2;
+      const y=e.clientY-rect.top-rect.height/2;
+      el.style.transform=`translate(${x*0.25}px, ${y*0.35}px)`;
+    });
+    el.addEventListener('mouseleave',()=>el.style.transform='');
+  });
+
+  // ============ TILT ============
+  document.querySelectorAll('[data-tilt]').forEach(el=>{
+    el.addEventListener('mousemove',(e)=>{
+      const rect=el.getBoundingClientRect();
+      const x=((e.clientX-rect.left)/rect.width-0.5)*8;
+      const y=((e.clientY-rect.top)/rect.height-0.5)*-8;
+      el.style.transform=`perspective(1000px) rotateX(${y}deg) rotateY(${x}deg)`;
+    });
+    el.addEventListener('mouseleave',()=>el.style.transform='perspective(1000px) rotateX(0) rotateY(0)');
+  });
+
+  // ============ REVEAL ============
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:0.1});
+  document.querySelectorAll('.reveal, .split-word').forEach(el=>io.observe(el));
+
+  // ============ HERO SPLIT ============
+  document.querySelectorAll('h1 .split-word').forEach((el,i)=>{
+    el.style.transitionDelay = (i * 100) + 'ms';
+    el.querySelector('span').style.transitionDelay = (i * 100) + 'ms';
+  });
+  setTimeout(()=>document.querySelectorAll('h1 .split-word').forEach(el=>el.classList.add('in')), 200);
+
+  // ============ COUNTER ============
+  const counters = document.querySelectorAll('.ticker-num');
+  const counterObs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting) return;
+      const el=e.target;
+      const target=+el.dataset.target;
+      const suffix=el.dataset.suffix||'';
+      if(target===0){ el.textContent=suffix; counterObs.unobserve(el); return; }
+      let cur=0;
+      const step=Math.max(1,Math.ceil(target/60));
+      const tick=()=>{ cur+=step; if(cur>=target){ el.textContent=target+suffix; } else { el.textContent=cur+suffix; requestAnimationFrame(tick); } };
+      tick();
+      counterObs.unobserve(el);
+    });
+  },{threshold:0.5});
+  counters.forEach(c=>counterObs.observe(c));
+
+  // ============ LETTER-HOVER split ============
+  document.querySelectorAll('.letter-hover').forEach(el=>{
+    const html=el.innerHTML;
+    // wrap each character in a span (keeping HTML for inner spans)
+    const walk=(node)=>{
+      if(node.nodeType===3){
+        const frag=document.createDocumentFragment();
+        [...node.textContent].forEach(ch=>{
+          const s=document.createElement('span');
+          s.textContent=ch;
+          frag.appendChild(s);
+        });
+        node.replaceWith(frag);
+      } else if(node.nodeType===1){
+        [...node.childNodes].forEach(walk);
+      }
+    };
+    walk(el);
+  });
+
+  // ============ CLOCK — Tashkent time ============
+  function updateClock(){
+    const now = new Date();
+    // Tashkent = UTC+5
+    const uz = new Date(now.getTime() + (now.getTimezoneOffset()*60000) + (5*3600000));
+    const h = String(uz.getHours()).padStart(2,'0');
+    const m = String(uz.getMinutes()).padStart(2,'0');
+    const el = document.getElementById('clock');
+    if(el) el.textContent = `${h}:${m}`;
+  }
+  updateClock();
+  setInterval(updateClock, 30000);
+</script>
+</body>
+</html>
